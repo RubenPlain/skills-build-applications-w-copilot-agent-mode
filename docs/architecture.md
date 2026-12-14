@@ -31,6 +31,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 Record your plan here before editing code.
 
 - Presentation tier decision: Keep route components responsible for rendering only. Use the shared API client for `/api` requests and show accessible loading, empty, and error states without moving business or persistence logic into the UI.
+- Frontend implementation plan: Extend the shared capability card to load route data through the API client and render accessible loading, empty, error, and result states; keep endpoint and item presentation in each route component.
 - Logic tier decision: Keep HTTP handling in Express routes and validation/business rules in the backend service layer. Return deliberate 4xx responses for invalid or unknown resources; do not expose database cast errors as 500 responses.
 - Data tier decision: Enforce required fields, references, and useful defaults in the Mongoose models. Keep seed data repeatable and non-destructive so existing unrelated records are preserved.
 - Activity tracking approach: Validate the request shape, ObjectId syntax, and existence of the referenced user and team before creating an activity. Compute points on the server, set the occurrence time there, and persist the user, team, type, minutes, points, and timestamp together.
